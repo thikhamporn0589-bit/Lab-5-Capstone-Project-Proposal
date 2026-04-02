@@ -1,15 +1,14 @@
-# Lab-5-Capstone-Project-Proposal
-#  Pandora-to-Earth: Spatial Suitability Modeling for Extreme Ecological Settlements in Thailand
+# 🧠 Pandora-to-Earth: Spatial Suitability Modeling for Extreme Ecological Settlements in Thailand
 
 ---
 
 ## 1. Problem Statement
 
-ประเทศไทยยังขาดแบบจำลองเชิงพื้นที่ที่สามารถประเมิน “พื้นที่ตั้งถิ่นฐานสำหรับกลุ่มประชากรหรือสิ่งมีชีวิตที่มีเงื่อนไขทางนิเวศวิทยาเฉพาะ” ได้อย่างเป็นระบบ โดยเฉพาะในบริบทของการเปลี่ยนแปลงสภาพภูมิอากาศและการย้ายถิ่นฐาน
+ประเทศไทยยังขาดแบบจำลองเชิงพื้นที่ที่สามารถใช้ในการระบุและประเมิน “พื้นที่ตั้งถิ่นฐานที่เหมาะสม” สำหรับกลุ่มประชากรหรือสิ่งมีชีวิตที่มีเงื่อนไขทางนิเวศวิทยาและภูมิประเทศเฉพาะได้อย่างเป็นระบบ โดยเฉพาะในบริบทของการเปลี่ยนแปลงสภาพภูมิอากาศ การขยายตัวของเมือง และการเปลี่ยนแปลงการใช้ที่ดิน
 
-โครงการนี้มุ่งประเมิน **พื้นที่ที่เหมาะสมในประเทศไทย (ปี 2020–2023)** สำหรับกลุ่มประชากรสมมติที่ต้องการเงื่อนไขเฉพาะ ได้แก่ ความเขียวของพืชพรรณ ความชื้น ความสูง และการใช้ที่ดิน โดยใช้ข้อมูล Remote Sensing และ GIS
+ปัญหานี้มีความสำคัญอย่างยิ่ง เนื่องจากการตัดสินใจเชิงพื้นที่ที่ขาดข้อมูลสนับสนุน อาจนำไปสู่การจัดสรรพื้นที่ที่ไม่เหมาะสม เช่น การกำหนดพื้นที่รองรับผู้ลี้ภัยทางสภาพภูมิอากาศที่ไม่สอดคล้องกับศักยภาพของพื้นที่ หรือการวางแผนอนุรักษ์ที่ไม่ตอบโจทย์ระบบนิเวศจริง
 
-ความสำคัญของโครงการคือการสร้าง **โมเดลต้นแบบ (prototype model)** ที่สามารถปรับใช้กับปัญหาจริง เช่น การจัดหาพื้นที่รองรับ climate refugees หรือการกำหนดเขตอนุรักษ์
+ดังนั้น โครงการนี้จึงมุ่งพัฒนา **แบบจำลองเชิงพื้นที่ต้นแบบ (prototype spatial model)** ที่สามารถประเมินความเหมาะสมของพื้นที่ภายใต้เงื่อนไขที่กำหนดได้อย่างยืดหยุ่น โดยสามารถปรับเปลี่ยนพารามิเตอร์เพื่อประยุกต์ใช้กับสถานการณ์จริง เช่น การวางแผนพื้นที่รองรับ climate refugees การกำหนดเขตอนุรักษ์ หรือการจัดการทรัพยากรเชิงพื้นที่
 
 ---
 
@@ -20,14 +19,15 @@
 * **Data**
 
   * NDVI (Sentinel-2)
-  * DEM (SRTM)
+  * DEM และ Slope (SRTM)
   * Rainfall (CHIRPS)
   * Land Cover (ESA WorldCover)
 
 * **Method**
 
-  * Data normalization (0–1 scaling)
-  * Weighted Overlay (MCDA)
+  * Data normalization (0–1)
+  * Multi-Criteria Decision Analysis (MCDA)
+  * Weighted Overlay
   * Resolution: 100–500 m
 
 ---
@@ -36,12 +36,12 @@
 
 * **Data**
 
-  * Suitability map (จาก RQ1)
+  * Suitability map จาก RQ1
 
 * **Method**
 
   * Thresholding (e.g. suitability > 0.7)
-  * Connected component analysis
+  * Connected Pixel Analysis
   * Area calculation (km²)
 
 ---
@@ -59,186 +59,128 @@
 
 ---
 
-## 3. Data Inventory (Tested in GEE)
-
-| Dataset           | Source           | Used for | Limitation              |
-| ----------------- | ---------------- | -------- | ----------------------- |
-| Sentinel-2 NDVI   | COPERNICUS/S2_SR | RQ1      | Cloud contamination     |
-| SRTM DEM          | USGS/SRTMGL1_003 | RQ1      | 30m resolution          |
-| CHIRPS Rainfall   | UCSB-CHG/CHIRPS  | RQ1      | Temporal averaging      |
-| ESA WorldCover    | ESA/WorldCover   | RQ1      | Classification accuracy |
-| Thailand Boundary | FAO GAUL         | All      | Coarse boundary         |
-
-All datasets were tested and successfully processed in Google Earth Engine.
-
----
-
-## 4.Methodology
+## 3. Methodology
 
 ### Step 1: Data Preprocessing
 
-* Filter temporal range (2020–2023)
-* Clip to Thailand boundary
-* Apply cloud masking (Sentinel-2)
-* Compute NDVI
-* Resample to common resolution
-* Normalize all layers (0–1)
+* คัดเลือกข้อมูลช่วงปี 2020–2023
+* Clip ข้อมูลให้ตรงกับขอบเขตประเทศไทย
+* ทำ cloud masking (Sentinel-2)
+* คำนวณ NDVI
+* Resample ให้มี resolution เดียวกัน
+* Normalize ข้อมูลทุก layer ให้อยู่ในช่วง 0–1
 
 ---
 
 ### Step 2: Multi-Criteria Decision Analysis (MCDA)
 
-Weighted overlay is applied:
+นำปัจจัยด้านสิ่งแวดล้อมมารวมกันโดยกำหนดน้ำหนัก เช่น:
 
 * NDVI = 0.30
 * Rainfall = 0.25
 * Land Cover = 0.25
 * DEM = 0.20
 
-Suitability score is calculated as:
+คำนวณค่า:
 
 > Suitability = Σ (weight × normalized factor)
 
 ---
 
-### Step 3: Thresholding & Filtering
+### Step 3: Carrying Capacity & Spatial Filtering
 
-* Apply threshold (e.g. > 0.7)
-* Remove small isolated patches
-* Extract contiguous suitable regions
+เพื่อให้ผลลัพธ์มีความสมจริงมากขึ้น มีการกำหนดเงื่อนไข:
+
+* ค่า suitability ต้องมากกว่าค่าที่กำหนด (threshold)
+* พื้นที่ต้องมีขนาดต่อเนื่องขั้นต่ำ (contiguous area)
+
+ใช้วิธี:
+
+* Connected Pixel Analysis
+* การกรองพื้นที่ขนาดเล็กออก
 
 ---
 
 ### Step 4: Area Analysis
 
-* Convert pixel count to km²
-* Identify large continuous suitable zones
+* แปลงจำนวนพิกเซลเป็นพื้นที่ (km²)
+* ระบุพื้นที่ขนาดใหญ่ที่เหมาะสมจริง
 
 ---
 
 ### Step 5: Validation
 
-* Compare with known forest and ecological areas
-* Perform sensitivity analysis on weights
+* เปรียบเทียบกับพื้นที่ป่าจริงหรือพื้นที่เชิงนิเวศ
+* ทดสอบ sensitivity ของน้ำหนัก
 
 ---
 
 ### Step 6: Output
 
-* Suitability map (GeoTIFF)
-* Binary suitability map
-* Vector polygons of suitable zones
+* Suitability Map (Raster: GeoTIFF)
+* Binary Map (เหมาะสม/ไม่เหมาะสม)
+* Vector polygon ของพื้นที่ขนาดใหญ่
 
 ---
 
-## 5.Feasibility & Risk Assessment
+## 4. Data Inventory
 
-### Risk 1: Cloud cover in Sentinel-2
+| Dataset           | Source           | Used for | Limitation              |
+| ----------------- | ---------------- | -------- | ----------------------- |
+| Sentinel-2 NDVI   | COPERNICUS/S2_SR | RQ1      | Cloud contamination     |
+| SRTM DEM          | USGS/SRTMGL1_003 | RQ1      | Resolution 30m          |
+| CHIRPS Rainfall   | UCSB-CHG/CHIRPS  | RQ1      | Temporal averaging      |
+| ESA WorldCover    | ESA/WorldCover   | RQ1      | Classification accuracy |
+| Thailand Boundary | FAO GAUL         | All      | Coarse boundary         |
 
-* **Mitigation:** Median composite + cloud masking
-
-### Risk 2: Different spatial resolutions
-
-* **Mitigation:** Resample to common scale (100–500 m)
-
-### Risk 3: Computational limits (GEE memory)
-
-* **Mitigation:** Increase scale / use bestEffort
-
-### Risk 4: Weight subjectivity
-
-* **Mitigation:** Sensitivity analysis
+All datasets were tested in Google Earth Engine.
 
 ---
 
-## Scope Reduction Strategy
+## 5. Feasibility & Risk Assessment
 
-If project scope must be reduced by 50%:
+### Risk 1: Cloud cover สูง
 
-* Remove: RQ3 (sensitivity analysis)
-* Keep core:
+* ใช้ median composite และ cloud masking
 
-  * Suitability modeling (MCDA)
-  * Area extraction
+### Risk 2: ความละเอียดข้อมูลต่างกัน
 
----
+* Resample ให้เป็น resolution เดียวกัน
 
-## Related Work
+### Risk 3: ข้อจำกัดด้าน computation (GEE)
 
-This project builds upon:
+* ใช้ scale ที่เหมาะสม หรือ bestEffort
 
-* Habitat suitability modeling
-* GIS-based decision support systems
+### Risk 4: ความลำเอียงของน้ำหนัก
 
-Key contribution:
-
-* Applies **extreme ecological constraints (fictional-inspired)** to real-world spatial analysis
+* ทำ sensitivity analysis
 
 ---
 
-## End Users
+## 6. Scope Reduction Strategy
 
-* Urban planners
-* Environmental agencies
-* Disaster management units
-* GIS researchers
-* Media and creative industries
+หากต้องลดขอบเขตโครงการลง:
 
----
+* ตัด RQ3 (sensitivity analysis)
 
-## Summary
+**Core ที่ต้องรักษา:**
 
-This project develops a spatial model to identify areas in Thailand suitable for extreme ecological conditions using satellite data and MCDA.
-
-The result is a flexible geospatial framework that can be adapted for real-world applications such as climate migration planning and environmental conservation.
-
----
-## 🔍 Additional Considerations
-
-### 1. ถ้าต้องลด Scope ของโครงการลง 50%
-
-หากจำเป็นต้องลดขอบเขตโครงการลง จะตัดส่วน **RQ3 (sensitivity analysis)** ออกก่อน เนื่องจากเป็นการวิเคราะห์เชิงลึกเพิ่มเติม ไม่ใช่แกนหลักของโมเดล
-
-**Core ที่ต้องรักษาไว้:**
-
-* การสร้าง Suitability Map ด้วย MCDA
-* การคัดเลือกพื้นที่ที่เหมาะสม (thresholding)
-* การวิเคราะห์ขนาดพื้นที่ (area analysis)
-
-เหตุผล: ส่วนนี้คือ “หัวใจของโครงการ” ที่ตอบคำถามหลักได้โดยตรง
+* Suitability modeling (MCDA)
+* Thresholding
+* Area extraction
 
 ---
 
-### 2. มีโครงการหรือ Paper ใดที่คล้ายกันหรือไม่ และต่างอย่างไร?
+---
 
-มีงานวิจัยจำนวนมากที่ใช้ **Habitat Suitability Modeling (HSM)** และ **Multi-Criteria Decision Analysis (MCDA)** เพื่อประเมินพื้นที่เหมาะสม เช่น งานด้านการอนุรักษ์สัตว์ป่า หรือการวางผังเมือง
 
-อย่างไรก็ตาม โครงการนี้มีความแตกต่างคือ:
-
-* ใช้ **แนวคิดเงื่อนไขสุดขั้ว (extreme ecological conditions)** แทนการศึกษาสิ่งมีชีวิตจริง
-* ออกแบบเป็น **โมเดลต้นแบบ (prototype model)** ที่สามารถปรับ parameter ได้
-* เชื่อมโยง **concept เชิงสร้างสรรค์ → การใช้งานจริง** เช่น climate migration
-
-ดังนั้น ผลลัพธ์ไม่ใช่แค่แผนที่ แต่เป็น “framework ที่นำไปต่อยอดได้”
 
 ---
 
-### 3. ใครคือ End-user และใช้ทำอะไรจริง?
+##Summary
 
-**End-users หลัก:**
+โครงการนี้พัฒนาแบบจำลองเชิงพื้นที่โดยใช้ข้อมูลดาวเทียมและการวิเคราะห์แบบหลายเกณฑ์ เพื่อระบุพื้นที่ที่เหมาะสมต่อการตั้งถิ่นฐานภายใต้เงื่อนไขเฉพาะ
 
-* นักผังเมือง (Urban planners)
-* หน่วยงานรัฐด้านสิ่งแวดล้อม
-* นักวิจัย GIS / Remote Sensing
-* หน่วยงานจัดการภัยพิบัติ
-
-**การใช้งานจริง:**
-
-* ใช้ระบุ “พื้นที่เหมาะสม” สำหรับการย้ายถิ่นฐาน
-* ใช้กำหนดเขตอนุรักษ์หรือ buffer zone
-* ใช้เป็น decision-support tool ในการวางแผนเชิงพื้นที่
-* ใช้เป็นฐานข้อมูลในการวิเคราะห์ scenario อนาคต (climate change)
-
-สรุป: โมเดลนี้ทำหน้าที่เป็น **เครื่องมือช่วยตัดสินใจ (decision-support system)** มากกว่าการเป็นเพียงแผนที่ทั่วไป
+ผลลัพธ์ไม่ใช่เพียงแผนที่ แต่เป็น **framework ที่สามารถปรับใช้ได้จริง** สำหรับการวางแผนพื้นที่ การจัดการทรัพยากร และการรับมือกับการเปลี่ยนแปลงสภาพภูมิอากาศในอนาคต
 
 ---
