@@ -1,4 +1,4 @@
-# 🧠 Pandora-to-Earth: Spatial Suitability Modeling for Extreme Ecological Settlements in Thailand
+# Pandora-to-Earth: Spatial Suitability Modeling for Extreme Ecological Settlements in Thailand
 
 ---
 
